@@ -3,228 +3,134 @@ import { graphql } from 'msw/graphql';
 
 const apiGraphQL = graphql.link('/graphql');
 
-const dataVuelos = [
+export const dataEntrenamientos = [
     {
         id: 1,
-        nombre: "Arica",
-        img: "/img/destinos/arica.jpg",
-        subtitulo: "Aeropuerto Internacional Chacalluta. Chile (ARI)",
-        precio: 50000,
-        texto: "El Aeropuerto Internacional Chacalluta (códigos IATA: ARI / OACI: SCAR) es el principal terminal aéreo de la Región de Arica y Parinacota, en el extremo norte de Chile."
+        nombre: "Curl de biceps",
+        img: "/img/curl-de-biceps.jpg",
+        zona: "Brazos",
+        categoria: "Fuerza",
+        texto: "El curl de bíceps es un ejercicio de aislamiento monoarticular enfocado en desarrollar la fuerza y el volumen de la parte frontal del brazo. Consiste en flexionar el codo para acercar una carga (mancuernas, barra, polea o banda elástica) hacia los hombros venciendo la resistencia.",
+        recomendacion: "2 a 4 series de 8 a 15 repeticiones (o un rango general de 6 a 20 repeticiones según el ejercicio)."
     },
     {
         id: 2,
-        nombre: "Iquique",
-        img: "/img/destinos/iquique.jpg",
-        subtitulo: "Aeropuerto Internacional Diego Aracena. Chile (IQQ)",
-        precio: 40000,
-        texto: "El Aeropuerto Internacional Diego Aracena (IATA: IQQ, OACI: SCDA), antes conocido como Chucumata, es el principal terminal aéreo de la Región de Tarapacá, en el norte de Chile. Está ubicado sobre una planicie costera a unos 45 km al sur de la ciudad de Iquique, conectado por la Ruta 1 en un trayecto de 35 a 50 minutos."
+        nombre: "Press de banca",
+        img: "/img/press-de-banca.jpg",
+        zona: "Pecho",
+        categoria: "Fuerza",
+        texto: "El press de banca es un ejercicio compuesto multiarticular orientado a desarrollar la fuerza y el volumen del pectoral mayor. Consiste en empujar una barra o mancuernas desde el pecho hacia arriba mientras se mantiene la espalda apoyada en un banco plano.",
+        recomendacion: "2 a 4 series de 6 a 12 repeticiones, descansando 2 a 3 minutos entre series."
     },
     {
         id: 3,
-        nombre: "Antofagasta",
-        img: "/img/destinos/antofagasta.jpg",
-        subtitulo: "Aeropuerto Internacional Andrés Sabella. Chile (ANF)",
-        precio: 35000,
-        texto: "El Aeropuerto Andrés Sabella (códigos ANF / SCFA), conocido históricamente como Cerro Moreno, es el principal terminal aéreo de la Región de Antofagasta, Chile, y opera de forma combinada para aviación comercial, carga y actividades militares."
+        nombre: "Sentadilla libre",
+        img: "/img/sentadilla-libre.jpg",
+        zona: "Piernas",
+        categoria: "Fuerza",
+        texto: "La sentadilla es un movimiento fundamental de empuje de tren inferior que trabaja principalmente cuádriceps, glúteos e isquiotibiales. Consiste en flexionar rodillas y cadera para descender el torso manteniendo la espalda neutra antes de volver a la posición erguida.",
+        recomendacion: "2 a 4 series de 6 a 12 repeticiones, descansando 2 a 3 minutos entre series."
     },
     {
         id: 4,
-        nombre: "Santiago",
-        img: "/img/destinos/santiago.webp",
-        subtitulo: "Aeropuerto Internacional Arturo Merino Benítez. Chile (SCL)",
-        precio: 0,
-        texto: "El Aeropuerto Internacional Arturo Merino Benítez (SCL / SCEL), ubicado en la comuna de Pudahuel a unos 17 km del centro de Santiago, es el principal terminal aéreo de Chile y uno de los más relevantes de Sudamérica."
+        nombre: "Dominadas",
+        img: "/img/dominadas.jpg",
+        zona: "Espalda",
+        categoria: "Fuerza",
+        texto: "Las dominadas son un ejercicio de tracción vertical con peso corporal enfocado en fortalecer el dorsal ancho, los romboides y los bíceps. Consiste en colgarse de una barra fija y elevar el cuerpo hasta que la barbilla supere la altura de las manos.",
+        recomendacion: "2 a 4 series de 5 a 10 repeticiones; usa asistencia si aún no logras completar 5."
     },
     {
         id: 5,
-        nombre: "Puerto Montt",
-        img: "/img/destinos/puertomontt.jpg",
-        subtitulo: "Aeropuerto El Tepual. Chile (PMC)",
-        precio: 37990,
-        texto: "El Aeropuerto Internacional El Tepual (códigos IATA: PMC / OACI: SCTE) es el principal terminal aéreo de Puerto Montt y una de las puertas de entrada al sur de Chile y la Patagonia. Está ubicado unos 20 km al noroeste del centro de la ciudad, en la Región de Los Lagos."
+        nombre: "Press militar",
+        img: "/img/press-militar.jpg",
+        zona: "Hombros",
+        categoria: "Fuerza",
+        texto: "El press militar es un ejercicio de empuje vertical diseñado para desarrollar los deltoides y el tríceps. Consiste en elevar una barra o mancuernas desde la altura de los hombros hasta extender los brazos por encima de la cabeza manteniendo el abdomen firme.",
+        recomendacion: "2 a 4 series de 6 a 12 repeticiones, descansando 2 minutos entre series."
     },
     {
         id: 6,
-        nombre: "Punta Arenas",
-        img: "/img/destinos/puntarenas.webp",
-        subtitulo: "Aeropuerto Internacional Presidente Carlos Ibáñez del Campo. Chile (PUQ)",
-        precio: 48990,
-        texto: "El Aeropuerto Internacional Presidente Carlos Ibáñez del Campo (códigos PUQ / SCCI) es el principal terminal aéreo de la Región de Magallanes y de la Antártica Chilena, ubicado unos 20 km al norte del centro de Punta Arenas por la Ruta 9."
-    }
-];
-
-
-const dataHoteles = [
+        nombre: "Plancha abdominal",
+        img: "/img/plancha-abdominal.jpg",
+        zona: "Core",
+        categoria: "Fuerza",
+        texto: "La plancha es un ejercicio isométrico que fortalece la musculatura profunda del abdomen, la zona lumbar y los estabilizadores de la cadera. Consiste en mantener el cuerpo completamente recto y paralelo al suelo apoyándose sobre los antebrazos y las puntas de los pies.",
+        recomendacion: "3 series de 20 a 60 segundos, manteniendo una buena postura."
+    },
     {
-        id: 1,
-        nombre: "Hotel Diego de Almagro Arica",
-        img: "/img/hoteles/diegodealmagroarica.jpg",
-        ciudad: "Arica",
-        precio: 87000,
-        texto: "El Hotel Diego de Almagro Arica es un hotel de 4 estrellas ubicado frente al mar en el sector de playa Chinchorro / playa Las Machas, en Ing. Raúl Pey Casado 3105, Arica. Combina descanso costero, instalaciones recreativas y espacios para eventos.",
-        direccion: ""
-    },
-     {
-        id: 2,
-        nombre: "Hotel Arica",
-        img: "/img/hoteles/hotelarica.webp",
-        ciudad: "Arica",
-        precio: 68000,
-        texto: "Hotel Arica es un hotel de 4 estrellas frente al mar ubicado en Av. Comandante San Martín 599, entre las playas El Laucho y La Lisera, con tarifas estimadas desde CLP 76.563 por noche (2 adultos).",
-        direccion: ""
-    },
-      {
-        id: 3,
-        nombre: "Hotel Terrado Cavancha",
-        img: "/img/hoteles/hotelterrado.webp",
-        ciudad: "Iquique",
-        precio: 50000,
-        texto: "El Hotel Terrado Cavancha es un hotel de 4 estrellas y 19 pisos ubicado en Av. Tadeo Haenke 1010, Iquique, a pasos de Playa Cavancha y cerca del Casino de Iquique. Inaugurado en 2015, destaca por su arquitectura moderna y vistas hacia la costa.",
-        direccion: "Av. Tadeo Haenke 1010, Iquique, Tarapacá"
-    },
-      {
-        id: 4,
-        nombre: "Studio 56 Apart Hotel by Terrado Iquique",
-        img: "/img/hoteles/studio56.jpg",
-        ciudad: "Iquique",
-        precio: 65000,
-        texto: "Studio 56 Apart Hotel by Terrado es una marca de apart hoteles de la cadena Terrado en el norte de Chile, con sedes en Iquique y Antofagasta, orientada a estancias largas, viajes de trabajo y escapadas cerca de la costa.",
-        direccion: "Av. Emilio Recabarren (Ex Av. Aeropuerto) 2873, Playa Brava, Iquique"
-    },
-      {
-        id: 5,
-        nombre: "Hotel Antofagasta",
-        img: "/img/hoteles/hotelantofagasta.jpg",
-        ciudad: "Antofagasta",
-        precio: 98000,
-        texto: "El Hotel Antofagasta es un hotel clásico de 4 estrellas ubicado frente al océano Pacífico en el centro de Antofagasta (Av. Balmaceda 2634 / Balmaceda 2575), inaugurado en 1953 y reconocido por combinar su historia con instalaciones renovadas.",
-        direccion: "Av. Balmaceda 2634, Antofagasta"
-    },
-      {
-        id: 6,
-        nombre: "Hotel NH Antofagasta",
-        img: "/img/hoteles/hotelnhantofagasta.webp",
-        ciudad: "Antofagasta",
-        precio: 56000,
-        texto: "El Hotel NH Antofagasta es un hotel de 4 estrellas orientado tanto a viajes de negocios como a estadías de descanso, ubicado en el sector sur costero de Antofagasta (Av. Ejército 01151).",
-        direccion: "Av. Ejército 01151, 1240000 Antofagasta"
-    },
-     {
         id: 7,
-        nombre: "Hotel Santa Lucia",
-        img: "/img/hoteles/hotelsantalucia.jpg",
-        ciudad: "Santiago",
-        precio: 60000,
-        texto: "El Hotel Santa Lucía es un hotel informal de 3 estrellas ubicado en el centro de Santiago, Chile (Huérfanos 779, a pocas cuadras de la Plaza de Armas y el Cerro Santa Lucía), conocido por su ubicación céntrica, tranquilidad interior y restaurante con patio arbolado.",
-        direccion: "Paseo Huerfanos 779, Centro de Santiago, Santiago"
+        nombre: "Peso muerto",
+        img: "/img/peso-muerto.jpg",
+        zona: "Cuerpo completo",
+        categoria: "Fuerza",
+        texto: "El peso muerto es un levantamiento compuesto que trabaja toda la cadena posterior, incluyendo glúteos, isquiotibiales y erectores espinales. Consiste en levantar una barra desde el suelo hasta la altura de la cadera mediante una bisagra controlada con la espalda recta.",
+        recomendacion: "2 a 3 series de 5 a 8 repeticiones, descansando 2 a 3 minutos entre series."
     },
     {
         id: 8,
-        nombre: "Hotel Luciano K",
-        img: "/img/hoteles/hotellucianok.jpg",
-        ciudad: "Santiago",
-        precio: 139000,
-        texto: "Luciano K Hotel es un hotel boutique de 38 habitaciones en el barrio Lastarria, Santiago de Chile, que combina arquitectura histórica de los años 20 y diseño Art Déco con comodidades modernas. El edificio fue diseñado por el arquitecto chileno Luciano Kulczewski y destacó en su época por ser una de las construcciones más altas del país y pionera en incorporar ascensor y calefacción central.",
-        direccion: "Merced 84, Barrio Lastarria, Santiago - Chile"
+        nombre: "Running",
+        img: "/img/running.jpg",
+        zona: "Cuerpo completo",
+        categoria: "Cardio",
+        texto: "El running o carrera continua es un ejercicio aeróbico de impacto que mejora la capacidad cardiovascular, la resistencia pulmonar y la eficiencia metabólica. Consiste en desplazarse a pie a un ritmo sostenido o variable durante un tiempo o distancia determinados.",
+        recomendacion: "20 a 40 minutos a ritmo moderado, 3 veces por semana."
     },
     {
         id: 9,
-        nombre: "Hotel Gran Pacifico - Puerto Montt",
-        img: "/img/hoteles/hotelgranpacificopuertomontt.jpg",
-        ciudad: "Puerto Montt",
-        precio: 99000,
-        texto: "El Hotel Gran Pacífico es un hotel de 4 estrellas ubicado en el centro de Puerto Montt (Urmeneta 719), con vistas panorámicas a la bahía y al océano Pacífico. Destaca por su edificio de 10 pisos, cercanía a la costanera y servicios orientados tanto a viajeros de placer como de negocios.",
-        direccion: "Urmeneta, 719, Puerto Montt"
+        nombre: "Ciclismo",
+        img: "/img/ciclismo.jpg",
+        zona: "Piernas",
+        categoria: "Cardio",
+        texto: "El ciclismo, tanto en ruta como en bicicleta estática, es un entrenamiento cardiovascular de bajo impacto articular. Consiste en pedalear de forma continua regulando la resistencia o la cadencia para fortalecer el tren inferior y potenciar la resistencia aeróbica.",
+        recomendacion: "30 a 50 minutos a intensidad moderada, 3 veces por semana."
     },
     {
         id: 10,
-        nombre: "Courtyard by Marriott Puerto Montt",
-        img: "/img/hoteles/courtyard.jpg",
-        ciudad: "Puerto Montt",
-        precio: 120000,
-        texto: "El Courtyard by Marriott Puerto Montt es un hotel urbano de 4 estrellas ubicado en la capital de la Región de Los Lagos, Chile, orientado tanto a viajes de negocios como a turismo por el sur del país.",
-        direccion: "Avenida Seminario 252, Puerto Montt, Región de Los Lagos."
+        nombre: "Salto de cuerda",
+        img: "/img/salto-de-cuerda.jpg",
+        zona: "Cuerpo completo",
+        categoria: "Cardio",
+        texto: "El salto de cuerda es un ejercicio cardiovascular de alta intensidad que mejora la coordinación, la agilidad y la resistencia anaeróbica. Consiste en realizar saltos rítmicos y continuos sobre la punta de los pies mientras se hace girar una cuerda bajo el cuerpo.",
+        recomendacion: "5 a 10 rondas de 30 a 60 segundos, con 30 segundos de descanso."
     },
     {
         id: 11,
-        nombre: "Hotel Diego de Almagro Punta Arenas",
-        img: "/img/hoteles/diegodealmagropuntaarenas.jpg",
-        ciudad: "Punta Arenas",
-        precio: 168000,
-        texto: "El Hotel Diego de Almagro Punta Arenas es un hotel de 4 estrellas ubicado en Av. Cristóbal Colón 1290, frente a la costanera y a orillas del Estrecho de Magallanes. Está orientado tanto a turistas como a viajeros de negocios.",
-        direccion: "Avenida Colón, 1290, Punta Arenas"
-    },
-    {
-        id: 12,
-        nombre: "Hotel Cabo de Hornos",
-        img: "/img/hoteles/hotelcabodehornos.jpg",
-        ciudad: "Punta Arenas",
-        precio: 343000,
-        texto: "El Hotel Cabo de Hornos es un hotel de 4 estrellas emblemático ubicado frente a la Plaza Muñoz Gamero (Plaza de Armas) en el centro de Punta Arenas, Región de Magallanes, Chile. Inaugurado en 1962, es uno de los íconos arquitectónicos y hoteleros más representativos de la Patagonia chilena.",
-        direccion: "Plaza Benjamín Muñoz Gamero 1039, Punta Arenas"
-    },
-    {
-        id: 13,
-        nombre: "Hotel Albatros",
-        img: "/img/hoteles/albatros.jpg",
-        ciudad: "Punta Arenas",
-        precio: 105000,
-        texto: "Hotel Albatros (también conocido como Hotel Albatros Patagonia) es un hotel de 3 estrellas ubicado en el centro de Punta Arenas, en Armando Sanhueza 1248, que destaca por su ambiente acogedor, desayuno incluido y cercanía a zonas comerciales y puntos turísticos de la ciudad.",
-        direccion: "Armando Sanhueza 1248, Punta Arenas"
+        nombre: "Burpees",
+        img: "/img/burpees.jpg",
+        zona: "Cuerpo completo",
+        categoria: "Cardio",
+        texto: "Los burpees son un ejercicio metabólico explosivo que combina fuerza y acondicionamiento cardiovascular sin necesidad de equipamiento. Consiste en encadenar de forma fluida una sentadilla, una flexión de pecho en el suelo y un salto vertical con palmada.",
+        recomendacion: "3 a 5 series de 8 a 15 repeticiones, con 60 segundos de descanso."
     }
 ];
 
 
+
+
 export const handlers = [
-    // ---- Vuelos ----
-    http.get("/api/vuelos", async () => {
+   
+    http.get("/api/entrenamientos", async () => {
         await delay(1000);
-        return HttpResponse.json(dataVuelos);
+        return HttpResponse.json(dataEntrenamientos);
     }),
-    apiGraphQL.query('ObtenerVuelo', ({ variables }) => {
-        const vuelo = dataVuelos.find(v => v.id === variables.id);
+    apiGraphQL.query('ObtenerEntrenamiento', ({ variables }) => {
+        const entrenamiento = dataEntrenamientos.find(v => v.id === variables.id);
 
         return HttpResponse.json({
             data: {
-                vuelo: vuelo
+                entrenamiento: entrenamiento
                     ? {
-                        nombre: vuelo.nombre,
-                        subtitulo: vuelo.subtitulo,
-                        precio: vuelo.precio,
-                        img: vuelo.img,
-                        texto: vuelo.texto,
+                        nombre: entrenamiento.nombre,
+                        img: entrenamiento.img,
+                        zona: entrenamiento.zona,
+                        categoria: entrenamiento.categoria,
+                        texto: entrenamiento.texto,
+                        recomendacion: entrenamiento.recomendacion
                     }
                     : null
             }
         });
     }),
 
-    // ---- Hoteles ----
-    http.get("/api/hoteles", async ({ request }) => {
-        await delay(1000);
-        const ciudad = new URL(request.url).searchParams.get('ciudad');
-        const resultado = ciudad
-            ? dataHoteles.filter(h => h.ciudad === ciudad)
-            : dataHoteles;
-        return HttpResponse.json(resultado);
-    }),
-    apiGraphQL.query('ObtenerHotel', ({ variables }) => {
-        const hotel = dataHoteles.find(h => h.id === variables.id);
-
-        return HttpResponse.json({
-            data: {
-                hotel: hotel
-                    ? {
-                        nombre: hotel.nombre,
-                        ciudad: hotel.ciudad,
-                        precio: hotel.precio,
-                        img: hotel.img,
-                        texto: hotel.texto,
-                        direccion: hotel.direccion,
-                    }
-                    : null
-            }
-        });
-    }),
 ];

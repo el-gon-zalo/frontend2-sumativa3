@@ -10,4 +10,11 @@ export default defineConfig({
     react(), 
     //tailwindcss()
   ],
+  test: {
+    environment: 'jsdom',
+    coverage: {
+      include: ['src/**/*.{js,jsx}'],
+      reporter: ['text', 'html']
+    }
+  }
 })

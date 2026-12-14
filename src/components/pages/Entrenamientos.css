@@ -1,0 +1,41 @@
+main {
+    padding: 10px;
+    margin: 5px;
+    width: 100%;
+    display: flex; 
+    flex-direction: column;
+}
+
+.subtitle{
+    font-size: x-large;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.contenido {
+    display: flex;
+    min-height: 50vh;
+}
+
+.entrenamientos-cont {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .entrenamientos-cont {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 992px) {
+    .entrenamientos-cont {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.entrenamientos-cont .card-img-top {
+    height: 250px;
+    object-fit: contain;
+}

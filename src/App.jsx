@@ -4,42 +4,31 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import PiePagina from './components/PiePagina'
 import Contacto from './components/pages/Contacto'
-import Vuelo from './components/pages/Vuelo'
-import Vuelos from './components/pages/Vuelos'
-import FechasVuelos from './components/pages/FechasVuelos'
-import Hotel from './components/pages/Hotel'
-import Hoteles from './components/pages/Hoteles'
-import FechasHoteles from './components/pages/FechasHoteles'
+import Entrenamiento from './components/pages/Entrenamiento'
+import Entrenamientos from './components/pages/Entrenamientos'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import Cargando from './components/Cargando'
-import CarritoProvider from './context/CarritoProvider'
-import Carrito from './components/pages/Carrito'
+import PlanificadorProvider from './context/PlanificadorProvider'
+import Planificador from './components/pages/Planificador'
 import Inicio from './components/pages/Inicio'
 
 function App() {
-  const [vuelos, setVuelos] = useState([])
-  const [hoteles, setHoteles] = useState([])
+  const [entrenamientos, setEntrenamientos] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
   useEffect(() => {
     const obtenerDatos = async () => {
       try {
-        const [resVuelos, resHoteles] = await Promise.all([
-          fetch("/api/vuelos"),
-          fetch("/api/hoteles"),
+        const [resEntrenamientos] = await Promise.all([
+          fetch("/api/entrenamientos"),
         ])
 
-        if (!resVuelos.ok) {
-          throw new Error("Error al cargar los vuelos")
+        if (!resEntrenamientos.ok) {
+          throw new Error("Error al cargar los entrenamientos")
         }
 
-        if (!resHoteles.ok) {
-          throw new Error("Error al cargar los hoteles")
-        }
-
-        setVuelos(await resVuelos.json())
-        setHoteles(await resHoteles.json())
+        setEntrenamientos(await resEntrenamientos.json())
 
       } catch (error) {
         setError(error.message)
@@ -54,7 +43,7 @@ function App() {
 
   return (
     <Router>
-      <CarritoProvider>
+      <PlanificadorProvider>
         <Header />
         <Hero />
 
@@ -67,22 +56,17 @@ function App() {
           </div>
         ) : (
           <Routes>
-            <Route path="/" element={<Inicio vuelos={vuelos} hoteles={hoteles} />} />
-            <Route path="/vuelos" element={<Vuelos vuelos={vuelos} setVuelos={setVuelos} />} />
-            <Route path="/vuelo/:id" element={<Vuelo />} />
-            <Route path="/vuelo/:id/fechas" element={<FechasVuelos />} />
-
-            <Route path="/hoteles" element={<Hoteles hoteles={hoteles} setHoteles={setHoteles} />} />
-            <Route path="/hotel/:id" element={<Hotel />} />
-            <Route path="/hotel/:id/fechas" element={<FechasHoteles />} />
+            <Route path="/" element={<Inicio entrenamientos={entrenamientos}/>} />
+            <Route path="/entrenamientos" element={<Entrenamientos entrenamientos={entrenamientos} setEntrenamientos={setEntrenamientos} />} />
+            <Route path="/entrenamiento/:id" element={<Entrenamiento />} />
 
             <Route path="/contacto" element={<Contacto />} />
-            <Route path="/carrito" element={<Carrito />} />
+            <Route path="/planificador" element={<Planificador />} />
           </Routes>
         )}
 
         <PiePagina />
-      </CarritoProvider>
+      </PlanificadorProvider>
     </Router>
   )
 }

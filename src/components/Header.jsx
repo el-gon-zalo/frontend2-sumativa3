@@ -29,13 +29,10 @@ function Header() {
                         <Link to="/" className="nav-link active text-white" aria-current="page">Inicio</Link>
                     </li>
                     <li className="nav-item">
-                        <Link to="/vuelos" className="nav-link active text-white" aria-current="page">Destinos</Link>
+                        <Link to="/entrenamientos" className="nav-link active text-white" aria-current="page">Entrenamientos</Link>
                     </li>
                     <li className="nav-item">
-                        <Link to="/hoteles" className="nav-link active text-white">Hoteles</Link>
-                    </li>
-                    <li className="nav-item">
-                        <Link to="/carrito" className="nav-link active text-white" aria-current="page">Carrito</Link>
+                        <Link to="/planificador" className="nav-link active text-white" aria-current="page">Planificador</Link>
                     </li>
                     <li className="nav-item">
                         <Link to="/contacto" className="nav-link active text-white" aria-current="page">Contacto</Link>

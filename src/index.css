@@ -137,11 +137,11 @@ code {
   --bs-btn-active-border-color: var(--color-primario-hover);
 
   --bs-btn-focus-shadow-rgb: 158, 76, 185;
-  --bs-btn-font-size: 0.875rem;
+  --bs-btn-font-size: 1rem;
   transition: background-color 0.2s, border-color 0.2s;
 }
 
-/* Estado En Carrito */
+/* Estado En Planificador */
 .btn.btn-todos.btn-todos-activo {
   --bs-btn-bg: var(--color-primario-suave);
   --bs-btn-border-color: var(--color-primario-suave);

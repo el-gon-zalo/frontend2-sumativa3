@@ -1,11 +1,9 @@
-import Vuelos from './Vuelos'
-import Hoteles from './Hoteles'
+import Entrenamientos from './Entrenamientos'
 
-function Inicio({ vuelos, hoteles }) {
+function Inicio({ entrenamientos }) {
     return (
         <>
-            <Vuelos vuelos={vuelos} />
-            <Hoteles hoteles={hoteles} />
+            <Entrenamientos entrenamientos={entrenamientos} />
         </>
     )
 }
